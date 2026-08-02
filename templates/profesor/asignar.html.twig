@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Adjudicarse una práctica - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_profesor.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Adjudicarse una práctica</h1>
+        </div>
+
+        <div class="formularioContainer">
+            <h2>Completa los datos de la práctica</h2>
+
+            {% if app.request.query.get('error') %}
+                {% set error = app.request.query.get('error') %}
+                <div class="errorAutenticacion">
+                    {% if error == 'huecoProfesor' %}
+                        Ya tienes una práctica asignada a esa hora.
+                    {% elseif error == 'huecoAlumno' %}
+                        El alumno ya tiene otra práctica reservada a esa hora.
+                    {% elseif error == 'cocheDisponible' %}
+                        El vehículo no está disponible a esa hora.
+                    {% elseif error == 'setCoche' %}
+                        No se ha encontrado el coche seleccionado.
+                    {% elseif error == 'datos' %}
+                        Revisa el día y la hora introducidos.
+                    {% else %}
+                        Error con la asignación de la práctica.
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <form method="post" action="{{ path('adjudicar') }}">
+                <input type="hidden" name="id_practica" value="{{ practica.getIdPractica() }}">
+
+                <div class="grupoForm">
+                    <label for="matricula">Matrícula del coche</label>
+                    <select name="matricula" id="matricula" required>
+                        {% for coche in coches %}
+                            <option value="{{ coche.getMatricula() }}">{{ coche.getMatricula() }} — {{ coche.getMarca() }} {{ coche.getModelo() }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="grupoForm">
+                    <label for="dia">Confirma el día de la práctica</label>
+                    <input type="date" id="dia" name="dia" value="{{ practica.getDia()|date('Y-m-d') }}" required>
+                </div>
+
+                <div class="grupoForm">
+                    <label for="hora">Confirma la hora de la práctica</label>
+                    <input type="time" id="hora" name="hora" min="08:00" max="20:00" value="{{ practica.getHora()|date('H:i') }}" required>
+                </div>
+
+                <button type="submit" class="btnSubmit" style="margin-top:40px">Adjudicarse la práctica</button>
+            </form>
+        </div>
+    </main>
+</div>
+{% endblock %}

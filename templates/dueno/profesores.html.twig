@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestión de Profesores - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_dueno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Gestión de Profesores</h1>
+        </div>
+
+        <div class="registroProfesorCard">
+            <div class="registroProfesorHeader">
+                <h2>Registro de Profesor</h2>
+            </div>
+            <div class="registroProfesorBody">
+                {% if app.request.query.get('error') == 'true' %}
+                    <div class="errorAutenticacion">Error en el registro del profesor</div>
+                {% elseif app.request.query.get('error') == 'darBaja' %}
+                    <div class="errorAutenticacion">No se ha podido dar de baja al profesor</div>
+                {% elseif app.request.query.get('error') == 'darAlta' %}
+                    <div class="errorAutenticacion">No se ha podido dar de alta al profesor</div>
+                {% endif %}
+
+                <form id="formAltaProfesor" method="post" action="{{ path('register-profesor') }}">
+                    <div class="grupoForm" style="margin-top: 20px;">
+                        <label for="nombreProfesor">Nombre</label>
+                        <input type="text" id="nombreProfesor" name="nombreProfesor" placeholder="Nombre del profesor">
+                    </div>
+                    <div class="grupoForm">
+                        <label for="primerApellidoProfesor">Primer apellido</label>
+                        <input type="text" id="primerApellidoProfesor" name="primerApellidoProfesor" placeholder="Primer apellido">
+                    </div>
+                    <div class="grupoForm">
+                        <label for="segundoApellidoProfesor">Segundo apellido</label>
+                        <input type="text" id="segundoApellidoProfesor" name="segundoApellidoProfesor" placeholder="Segundo apellido">
+                    </div>
+                    <div class="grupoForm">
+                        <label for="emailProfesor">Email</label>
+                        <input type="email" id="emailProfesor" name="emailProfesor" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="grupoForm">
+                        <label for="telefonoProfesor">Teléfono</label>
+                        <input type="tel" id="telefonoProfesor" name="telefonoProfesor" placeholder="+34 612 345 678">
+                    </div>
+                    <div class="grupoForm">
+                        <label for="passwordProfesor">Contraseña</label>
+                        <input type="password" id="passwordProfesor" name="passwordProfesor" placeholder="*******">
+                    </div>
+                    <button type="submit" class="btnSubmit">Registrar profesor</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="listadoCard" style="margin-top:40px">
+            <div class="listadoHeader">
+                <h2>Listado de profesores</h2>
+            </div>
+            <div class="listadoBody">
+                {% if profesores is empty %}
+                    <div class="profesorVacio">
+                        <p>No hay profesores registrados aún.</p>
+                    </div>
+                {% else %}
+                    <table class="tablaModerna">
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Primer Apellido</th>
+                            <th>Segundo Apellido</th>
+                            <th>Prácticas</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                        <tbody>
+                            {% for profesor in profesores %}
+                            <tr>
+                                <td>{{ profesor.getNombre() }}</td>
+                                <td>{{ profesor.getPrimerApellido() }}</td>
+                                <td>{{ profesor.getSegundoApellido() }}</td>
+                                <td>🛣️ {{ profesor.getPracticas()|length }}</td>
+                                <td>{{ profesor.isActivo() ? 'Activo' : 'De baja' }}</td>
+                                <td>
+                                    {% if profesor.isActivo() %}
+                                        <a href="{{ path('dueno_profesor_darbaja', {'id': profesor.getIdProfesor()}) }}"
+                                           class="btnReservar" style="padding: 8px; font-size: 15px; background: #633903">
+                                            Dar de baja
+                                        </a>
+                                    {% else %}
+                                        <a href="{{ path('dueno_profesor_daralta', {'id': profesor.getIdProfesor()}) }}"
+                                           class="btnReservar" style="padding: 8px; font-size: 15px; background: #03631b">
+                                            Dar de alta
+                                        </a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

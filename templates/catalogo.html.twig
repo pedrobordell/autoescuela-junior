@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catálogo de Vehículos - Autoescuela Junior{% endblock %}
+
+{% block body %}
+    {{ include('partials/_header_publico.html.twig') }}
+
+    <section class="servicios">
+        <div class="contenedor">
+            <h2 class="tituloSeccion">Nuestros Vehículos</h2>
+            <div class="catalogoGrid">
+                {% for coche in coches %}
+                    <div class="cocheCard">
+                        <div class="cocheImagen">
+                            <img src="{{ asset(coche.getFoto()) }}" height="200px" alt="{{ coche.getMarca() }} {{ coche.getModelo() }}">
+                        </div>
+                        <div class="cocheInfo">
+                            <h3>{{ coche.getMarca() }} {{ coche.getModelo() }}</h3>
+                            <ul class="cocheCaracteristicas">
+                                <li>Color: {{ coche.getColor() }}</li>
+                                <li>Transmisión: Manual</li>
+                                <li>Vehículo de la autoescuela</li>
+                            </ul>
+                        </div>
+                    </div>
+                {% else %}
+                    <p>No hay vehículos disponibles en este momento.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    {{ include('partials/_footer_publico.html.twig') }}
+{% endblock %}

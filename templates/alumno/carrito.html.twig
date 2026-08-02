@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mi Carrito - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_alumno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Mi Carrito de Compras</h1>
+        </div>
+
+        <div class="carritoContainer" style="width: 60%;">
+            {% if app.request.query.get('error') %}
+                <div class="errorAutenticacion">
+                    {% if app.request.query.get('error') == 'noBono' %}
+                        No se ha encontrado el bono.
+                    {% elseif app.request.query.get('error') == 'borrarBono' %}
+                        Error borrando el bono.
+                    {% elseif app.request.query.get('error') == 'noCarrito' %}
+                        No se han encontrado items en el carrito.
+                    {% elseif app.request.query.get('error') == 'noTarjetas' %}
+                        Es necesario registrar una tarjeta en Métodos de Pago.
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            {% if itemsCarrito is empty %}
+                <p style="text-align: center; padding: 40px 0;">Tu carrito está vacío.</p>
+            {% else %}
+                {% for item in itemsCarrito %}
+                    {% set bono = item.getBono() %}
+                    <div class="carritoItem" style="gap:20px">
+                        <div>
+                            <h3>{{ bono.getNombre() }}</h3>
+                            <p>{{ bono.getNumPracticas() }} clases de 50 minutos</p>
+                            <p>{{ bono.getDescripcion() }}</p>
+                        </div>
+                        <div class="carritoPrecio">
+                            <p>{{ bono.getPrecio() }} €</p>
+                        </div>
+                        <div>
+                            <form action="{{ path('alumno_eliminar') }}" method="POST">
+                                <input type="hidden" name="idCompra" value="{{ item.getIdCompra() }}">
+                                <button type="submit" class="btnSecundario">Eliminar</button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+
+                <div class="carritoTotal" style="display: flex; justify-content: flex-end; align-items: center; padding: 24px; font-weight: bold; color: #162d50;">
+                    <h2>Total: {{ total }} €</h2>
+                </div>
+
+                <div style="margin-top: 30px; padding: 20px;">
+                    <a href="{{ path('alumno_proceder') }}" class="btnPrimario" style="display:block; text-align: center; font-size: 18px;">Proceder al Pago</a>
+                    <a href="{{ path('alumno_comprar') }}" class="btnSecundario" style="display:block; text-align: center; margin-top: 15px; font-size: 18px;">Continuar Comprando</a>
+                </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+{% endblock %}

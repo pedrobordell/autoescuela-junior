@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Precios - Autoescuela Junior{% endblock %}
+
+{% block body %}
+    {{ include('partials/_header_publico.html.twig') }}
+
+    <section class="servicios">
+        <div class="contenedor">
+            <h2 class="tituloSeccion">Nuestros Precios</h2>
+            <div class="preciosContainer">
+                {% set precioSuelto = bonos|length ? bonos|first.getPrecio() / bonos|first.getNumPracticas() : 0 %}
+                {% for bono in bonos %}
+                    {% set ahorro = precioSuelto * bono.getNumPracticas() - bono.getPrecio() %}
+                    <div class="precioCard">
+                        <h3>{{ bono.getNombre() }}</h3>
+                        <div class="precio">{{ bono.getPrecio() }}€</div>
+                        <p>{{ bono.getDescripcion() }}</p>
+                        <ul class="caracteristicasLista">
+                            <li>{{ bono.getNumPracticas() }} {{ bono.getNumPracticas() == 1 ? 'clase' : 'clases' }} de 50 minutos</li>
+                            {% if ahorro > 0 %}
+                                <li>Ahorro de {{ ahorro|round }}€ frente a clases sueltas</li>
+                            {% endif %}
+                            <li>Profesor cualificado</li>
+                            <li>Vehículo moderno</li>
+                            <li>Horario flexible</li>
+                        </ul>
+                        <a href="{{ path('login_form') }}" class="btnPrimario">Comprar</a>
+                    </div>
+                {% else %}
+                    <p>No hay bonos disponibles en este momento.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="estadisticas">
+        <div class="contenedor">
+            <h2 style="text-align: center; margin-bottom: 40px;">Descuentos Especiales</h2>
+            <div class="serviciosGrid">
+                <div class="servicioCard">
+                    <div class="servicioIcono">🎓</div>
+                    <h3>Estudiantes</h3>
+                    <p>10% de descuento en todos los bonos presentando carnet universitario</p>
+                </div>
+                <div class="servicioCard">
+                    <div class="servicioIcono">👥</div>
+                    <h3>Amigos</h3>
+                    <p>Trae un amigo y ambos recibiréis 2 clases gratis</p>
+                </div>
+                <div class="servicioCard">
+                    <div class="servicioIcono">🎉</div>
+                    <h3>Primera Matrícula</h3>
+                    <p>Tu primera clase completamente gratis al registrarte</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{ include('partials/_footer_publico.html.twig') }}
+{% endblock %}

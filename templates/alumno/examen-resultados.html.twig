@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mis resultados - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_alumno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Mis resultados de exámenes</h1>
+        </div>
+
+        <div class="tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Nota</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for resultado in resultados %}
+                        <tr>
+                            <td>{{ resultado.getFecha()|date('d-m-Y H:i') }}</td>
+                            <td>{{ resultado.getNota() }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="2" style="text-align:center; color:#999;">Todavía no has realizado ningún examen.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top:24px;">
+            <a href="{{ path('examen_realizar') }}" class="btnSubmit" style="text-decoration:none;">Hacer un examen</a>
+        </div>
+    </main>
+</div>
+{% endblock %}

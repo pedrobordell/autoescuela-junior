@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Informe de compras - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_dueno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Informe de compras mensuales por alumno</h1>
+        </div>
+
+        {% for mes in informe %}
+            <h2 style="margin:24px 0 12px; color:#162d50;">{{ mes.etiqueta }}</h2>
+            <div class="tabla">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Alumno</th>
+                            <th>Bonos comprados</th>
+                            <th>Prácticas compradas</th>
+                            <th>Importe</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for alumno in mes.alumnos %}
+                            <tr>
+                                <td>{{ alumno.nombre }}</td>
+                                <td>{{ alumno.numBonos }}</td>
+                                <td>{{ alumno.numPracticas }}</td>
+                                <td>{{ alumno.importe|number_format(2, ',', '.') }} €</td>
+                            </tr>
+                        {% endfor %}
+                        <tr style="font-weight:bold; background:#edf1f7;">
+                            <td>Total del mes</td>
+                            <td>{{ mes.totalBonos }}</td>
+                            <td>{{ mes.totalPracticas }}</td>
+                            <td>{{ mes.totalImporte|number_format(2, ',', '.') }} €</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p style="margin-top:20px; color:#999; font-style:italic;">Todavía no hay compras de bonos registradas.</p>
+        {% endfor %}
+    </main>
+</div>
+{% endblock %}

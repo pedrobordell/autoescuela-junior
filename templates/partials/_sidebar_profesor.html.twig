@@ -1,0 +1,12 @@
+{% set ruta = app.request.attributes.get('_route') %}
+<aside class="sidebar">
+    <h2>Autoescuela Junior Profesor</h2>
+    <ul class="menuSidebar">
+        <li><a href="{{ path('profesor_dashboard') }}" class="{{ ruta == 'profesor_dashboard' ? 'activo' }}">Inicio</a></li>
+        <li><a href="{{ path('profesor_perfil') }}" class="{{ ruta == 'profesor_perfil' ? 'activo' }}">Mi Perfil</a></li>
+        <li><a href="{{ path('practicas_sin_asignar') }}" class="{{ ruta in ['practicas_sin_asignar', 'asignar'] ? 'activo' }}">Prácticas sin asignar</a></li>
+        <li><a href="{{ path('practicas_pasadas') }}" class="{{ ruta in ['practicas_pasadas', 'crear_informe', 'editar_informe'] ? 'activo' }}">Prácticas pasadas</a></li>
+        <li><a href="{{ path('profesor_chat') }}" class="{{ ruta == 'profesor_chat' ? 'activo' }}">Chat</a></li>
+        <li><a href="{{ path('logout') }}" class="btnCerrarSesion">Cerrar Sesión</a></li>
+    </ul>
+</aside>

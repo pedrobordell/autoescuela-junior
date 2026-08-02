@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ coche.getMarca() }} {{ coche.getModelo() }} - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_dueno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <h1 style="margin-bottom:40px">Ficha del Vehículo</h1>
+
+        <div class="cocheDetalleLayout">
+
+            <div class="cocheImagenWrapper">
+                {% if coche.getFoto() is not empty %}
+                    <img src="{{ asset(coche.getFoto()) }}" alt="{{ coche.getMarca() }} {{ coche.getModelo() }}">
+                {% else %}
+                    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:96px;">🚗</div>
+                {% endif %}
+                <span class="cocheImagenBadge">{{ coche.getMatricula() }}</span>
+            </div>
+
+            <div class="cocheInfoPanel">
+
+                <div class="cocheTitulo">
+                    <h2>{{ coche.getMarca() }} {{ coche.getModelo() }}</h2>
+                </div>
+
+                <div class="fichaGrid">
+                    <div class="fichaItem">
+                        <span class="fichaItemLabel">Marca</span>
+                        <span class="fichaItemValor">{{ coche.getMarca() }}</span>
+                    </div>
+                    <div class="fichaItem">
+                        <span class="fichaItemLabel">Modelo</span>
+                        <span class="fichaItemValor">{{ coche.getModelo() }}</span>
+                    </div>
+                    <div class="fichaItem">
+                        <span class="fichaItemLabel">Matrícula</span>
+                        <span class="fichaItemValor">{{ coche.getMatricula() }}</span>
+                    </div>
+                    <div class="fichaItem">
+                        <span class="fichaItemLabel">Color</span>
+                        <span class="fichaItemValor">{{ coche.getColor() }}</span>
+                    </div>
+                </div>
+
+                <div class="estadisticaCard">
+                    <div class="estadisticaIcono">🛣️</div>
+                    <div class="estadisticaTexto">
+                        <span class="estadisticaNumero">{{ totalPracticas }}</span>
+                        <span class="estadisticaDescripcion">prácticas realizadas con este vehículo</span>
+                    </div>
+                </div>
+
+                <div class="botonesAccion" style="align-items: center">
+                    <a href="{{ path('coche_editar_form', {'id': coche.getIdCoche()}) }}" class="btnAccion btnEditar">✏️ Editar</a>
+                    <a href="{{ path('dueno_coches') }}" class="btnVolver">← Volver al catálogo</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

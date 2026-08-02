@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mis Métodos de Pago - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_alumno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Gestionar Mis Métodos de Pago</h1>
+        </div>
+
+        <div class="metodosPagoContainer" style="width:60%">
+            <h2>🪙 Mis tarjetas</h2>
+            {% if tarjetas is empty %}
+                <p style="margin-top:16px;">No tienes ninguna tarjeta actualmente.</p>
+            {% else %}
+                {% for tarjeta in tarjetas %}
+                    <div style="border:1px solid #e0e0e0; border-radius:8px; padding:16px; margin-top:16px;">
+                        <h3 style="margin:0 0 10px;">Tarjeta acabada en ****{{ tarjeta.getUltimosCuatro() }}</h3>
+                        <p style="margin-bottom:10px;">Saldo: {{ tarjeta.getSaldo() }} €</p>
+                        <form method="POST" action="{{ path('tarjeta_recargar') }}" style="display:flex; gap:10px; align-items:center;">
+                            <input type="hidden" name="id" value="{{ tarjeta.getIdTarjeta() }}">
+                            <input type="number" name="saldo" step="0.01" min="0.01" placeholder="Importe a añadir" required>
+                            <button type="submit" class="btnSubmit" style="width:auto; padding:8px 16px;">Recargar</button>
+                        </form>
+                        <form method="POST" action="{{ path('tarjeta_darbaja') }}" style="margin-top:10px;">
+                            <input type="hidden" name="id" value="{{ tarjeta.getIdTarjeta() }}">
+                            <button type="submit" class="btnSecundario">Dar de baja</button>
+                        </form>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div class="metodosPagoContainer" style="margin-top:40px; width:60%;">
+            <h2>💳 Añadir tarjeta</h2>
+            {% if app.request.query.get('error') == 'addTarjeta' %}
+                <div class="errorAutenticacion" style="margin-top:20px">Error registrando la tarjeta.</div>
+            {% endif %}
+            <form method="POST" action="{{ path('tarjeta_registrar') }}">
+                <div class="grupoForm" style="margin-top:20px">
+                    <label for="numeroTarjetaPerfil">Número de tarjeta</label>
+                    <input type="text" id="numeroTarjetaPerfil" name="numeroTarjetaPerfil" maxlength="19" placeholder="0000 0000 0000 0000" required>
+                </div>
+                <div class="grupoForm">
+                    <label for="caducidadPerfil">Caducidad</label>
+                    <input type="month" id="caducidadPerfil" name="caducidadPerfil" required>
+                </div>
+                <div class="grupoForm">
+                    <label for="cvvPerfil">CVV</label>
+                    <input type="text" id="cvvPerfil" name="cvvPerfil" maxlength="4" placeholder="***" required>
+                </div>
+                <div class="grupoForm">
+                    <label for="saldoPerfil">Saldo inicial</label>
+                    <input type="number" id="saldoPerfil" name="saldoPerfil" step="0.01" min="0.01" placeholder="1000.00" required>
+                </div>
+                <button type="submit" class="btnSubmit">Guardar tarjeta</button>
+            </form>
+        </div>
+    </main>
+</div>
+{% endblock %}

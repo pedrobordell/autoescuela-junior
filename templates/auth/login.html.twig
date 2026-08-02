@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Acceder - Autoescuela Junior{% endblock %}
+
+{% block body %}
+    {{ include('partials/_header_publico.html.twig') }}
+
+    <section class="servicios">
+        <div class="contenedor">
+            <div class="formularioContainer">
+                <h2>Iniciar sesión</h2>
+                {% if app.request.query.get('error') %}
+                    <div class="errorAutenticacion">Email o contraseña incorrectos</div>
+                {% endif %}
+                <form method="POST" action="{{ path('login') }}">
+                    <div class="grupoForm">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="grupoForm">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" name="password" placeholder="********">
+                    </div>
+                    <button type="submit" class="btnSubmit">Acceder</button>
+                </form>
+                <div class="enlaceAlterno">
+                    <p>¿No tienes cuenta? <a href="{{ path('registro_form') }}">Regístrate aquí</a></p>
+                    <p><a href="{{ path('login_profesor_form') }}">Acceso profesores</a> · <a href="{{ path('login_dueno_form') }}">Acceso dueño</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{ include('partials/_footer_publico.html.twig') }}
+{% endblock %}

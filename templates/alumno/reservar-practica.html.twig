@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reservar Práctica - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_alumno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Reserva de prácticas</h1>
+        </div>
+
+        <div class="formularioContainer">
+            {% if app.request.query.get('error') %}
+                <div class="errorAutenticacion">
+                    {% if app.request.query.get('error') == 'hueco' %}
+                        Ya tienes una práctica a esa hora. Prueba otro día u otra hora.
+                    {% elseif app.request.query.get('error') == 'add' %}
+                        Error registrando la práctica.
+                    {% elseif app.request.query.get('error') == 'datos' %}
+                        Revisa el día y la hora introducidos.
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <p style="margin-bottom:16px;">Prácticas disponibles en tu bono: <strong>{{ practicasRestantes }}</strong></p>
+
+            <form id="reservaPracticas" name="reservaPracticas" method="post" action="{{ path('alumno_reservar') }}">
+                <div class="grupoForm">
+                    <label for="dia">Día de la práctica</label>
+                    <input type="date" id="dia" name="dia" required>
+                </div>
+                <div class="grupoForm">
+                    <label for="hora">Hora</label>
+                    <input type="time" id="hora" name="hora" min="08:00" max="20:00" required>
+                </div>
+                <button type="submit" class="btnSubmit">Reservar</button>
+            </form>
+        </div>
+    </main>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var dia = document.getElementById("dia");
+    dia.addEventListener("change", function () {
+        if (!this.value) return;
+        const partes = this.value.split('-');
+        const fecha = new Date(partes[0], partes[1] - 1, partes[2]);
+        if (fecha.getDay() === 0) {
+            this.value = '';
+            this.setCustomValidity("Los domingos no hay prácticas. Elige otro día.");
+            this.reportValidity();
+        } else {
+            this.setCustomValidity("");
+        }
+    });
+});
+</script>
+{% endblock %}

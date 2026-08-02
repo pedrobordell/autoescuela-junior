@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contacto - Autoescuela Junior{% endblock %}
+
+{% block body %}
+    {{ include('partials/_header_publico.html.twig') }}
+
+    <section class="servicios">
+        <div class="contenedor">
+            <h2 class="tituloSeccion">Contacta con Nosotros</h2>
+            <div class="contactoContainer">
+                <div class="infoContacto">
+                    <h3>Información de Contacto</h3>
+                    <div class="itemContacto">
+                        <span class="iconoContacto">📍</span>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p>Calle Juventud<br>47009 Valladolid, España</p>
+                        </div>
+                    </div>
+                    <div class="itemContacto">
+                        <span class="iconoContacto">📞</span>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>+34 912 345 678</p>
+                        </div>
+                    </div>
+                    <div class="itemContacto">
+                        <span class="iconoContacto">✉️</span>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@autoescuelajunior.es</p>
+                        </div>
+                    </div>
+                    <div class="itemContacto">
+                        <span class="iconoContacto">🕐</span>
+                        <div>
+                            <h4>Horario</h4>
+                            <p>Diarios: 9:00 - 19:00<br>Sábados: 9:00 - 13:00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="formularioContainer" style="margin: 0;">
+                    <h2>Envíanos un Mensaje</h2>
+                    <form id="formContacto">
+                        <div class="grupoForm">
+                            <label for="nombreContacto">Nombre</label>
+                            <input type="text" id="nombreContacto" name="nombre" placeholder="Nombre">
+                        </div>
+                        <div class="grupoForm">
+                            <label for="emailContacto">Email</label>
+                            <input type="email" id="emailContacto" name="email" placeholder="correo@ejemplo.com">
+                        </div>
+                        <div class="grupoForm">
+                            <label for="mensajeContacto">Mensaje</label>
+                            <textarea id="mensajeContacto" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí"></textarea>
+                        </div>
+                        <button type="submit" class="btnSubmit">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{ include('partials/_footer_publico.html.twig') }}
+{% endblock %}

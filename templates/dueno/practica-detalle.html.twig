@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Detalle de la práctica - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_dueno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Información de la práctica</h1>
+        </div>
+
+        <div class="detallesContainer">
+            {% set profesor = practica.getProfesor() %}
+            {% set alumno = practica.getAlumno() %}
+
+            <div style="background-color: #edf1f7; padding: 20px; border-radius: 5px; margin-bottom: 30px;">
+                <h3 style="color: #162d50; margin-bottom: 15px;">Detalles de la Práctica</h3>
+                <p><strong>Fecha: </strong>{{ practica.getDia()|date('d-m-Y') }}</p>
+                <p><strong>Hora: </strong>{{ practica.getHora()|date('H:i') }}</p>
+                <p><strong>Profesor: </strong>{{ profesor ? profesor.getNombre() ~ ' ' ~ profesor.getPrimerApellido() : 'Sin asignar' }}</p>
+                <p><strong>Alumno: </strong>{{ alumno.getNombre() }} {{ alumno.getPrimerApellido() }} {{ alumno.getSegundoApellido() }}</p>
+                <p><strong>Vehículo: </strong>{{ practica.getCoche() ? practica.getCoche().getMatricula() : 'Sin asignar' }}</p>
+            </div>
+
+            <h3 style="color: #162d50; margin-bottom: 15px;">Informe</h3>
+            {% if informe %}
+                <div class="grupoForm">
+                    <label>Valoración (0-10)</label>
+                    <input type="number" value="{{ informe.getValoracion() }}" readonly>
+                </div>
+
+                <div class="grupoForm">
+                    <label>Comentarios y observaciones</label>
+                    <textarea rows="10" readonly>{{ informe.getComentarios() }}</textarea>
+                </div>
+
+                <div class="grupoForm">
+                    <label>Foto</label>
+                    <br>
+                    {% if informe.getFoto() is not empty %}
+                        <img src="/{{ informe.getFoto() }}" alt="Foto del informe" width="400" style="border-radius:8px;">
+                    {% else %}
+                        <span>Sin foto</span>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p style="color:#999;">Esta práctica todavía no tiene informe.</p>
+            {% endif %}
+
+            <div style="margin-top: 30px;">
+                <a href="{{ path('dueno_calendario') }}" class="btnVolver">← Volver al calendario</a>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

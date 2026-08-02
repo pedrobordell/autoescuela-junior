@@ -1,0 +1,15 @@
+{% set ruta = app.request.attributes.get('_route') %}
+<aside class="sidebar">
+    <h2>Autoescuela Junior Admin</h2>
+    <ul class="menuSidebar">
+        <li><a href="{{ path('dueno_dashboard') }}" class="{{ ruta == 'dueno_dashboard' ? 'activo' }}">Inicio</a></li>
+        <li><a href="{{ path('dueno_profesores') }}" class="{{ ruta == 'dueno_profesores' ? 'activo' }}">Profesores</a></li>
+        <li><a href="{{ path('dueno_coches') }}" class="{{ ruta in ['dueno_coches', 'coche_ficha', 'coche_registrar_form', 'coche_editar_form'] ? 'activo' }}">Vehículos</a></li>
+        <li><a href="{{ path('dueno_calendario') }}" class="{{ ruta in ['dueno_calendario', 'dueno_practica_detalle'] ? 'activo' }}">Calendario</a></li>
+        <li><a href="{{ path('dueno_informes') }}" class="{{ ruta == 'dueno_informes' ? 'activo' }}">Informes compras</a></li>
+        <li><a href="{{ path('dueno_informe_coche') }}" class="{{ ruta == 'dueno_informe_coche' ? 'activo' }}">Uso de coches</a></li>
+        <li><a href="{{ path('dueno_perfil') }}" class="{{ ruta == 'dueno_perfil' ? 'activo' }}">Mi Perfil</a></li>
+        <li><a href="{{ path('dueno_chat') }}" class="{{ ruta == 'dueno_chat' ? 'activo' }}">Chat</a></li>
+        <li><a href="{{ path('logout') }}" class="btnCerrarSesion">Cerrar Sesión</a></li>
+    </ul>
+</aside>

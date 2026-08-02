@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Resultado del examen - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_alumno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Resultado del examen</h1>
+        </div>
+
+        <div class="formularioContainer" style="max-width:600px; text-align:center;">
+            <p style="font-size:18px; margin-bottom:10px;">Has acertado <strong>{{ aciertos }}</strong> de <strong>{{ total }}</strong> preguntas.</p>
+
+            <p style="font-size:42px; font-weight:700; color:#162d50; margin:10px 0;">{{ nota }}</p>
+
+            {% if nota >= 5 %}
+                <p style="color:green; font-weight:600; font-size:20px;">¡Aprobado!</p>
+            {% else %}
+                <p style="color:red; font-weight:600; font-size:20px;">Suspenso</p>
+            {% endif %}
+
+            <div style="margin-top:30px; display:flex; gap:15px; justify-content:center; align-items:center;">
+                <a href="{{ path('examen_realizar') }}" class="btnSubmit" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; width:200px; height:52px; font-size:15px; box-sizing:border-box; white-space:nowrap;">Hacer otro examen</a>
+                <a href="{{ path('examen_resultados') }}" class="btnSecundario" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; width:200px; height:52px; font-size:15px; box-sizing:border-box; white-space:nowrap;">Ver mis resultados</a>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

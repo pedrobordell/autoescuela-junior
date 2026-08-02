@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mi Perfil - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_profesor.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Editar Mi Perfil</h1>
+        </div>
+
+        <div class="formularioContainer" style="max-width: 700px;">
+            {% if app.request.query.get('error') == 'edit' %}
+                <div class="errorAutenticacion">Error editando el perfil.</div>
+            {% endif %}
+
+            <form method="post" action="{{ path('profesor_perfil_editar') }}">
+                <div class="grupoForm">
+                    <label for="nombreProfesor">Nombre</label>
+                    <input type="text" id="nombreProfesor" name="nombreProfesor" value="{{ profesor.getNombre() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="primerApellidoProfesor">Primer apellido</label>
+                    <input type="text" id="primerApellidoProfesor" name="primerApellidoProfesor" value="{{ profesor.getPrimerApellido() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="segundoApellidoProfesor">Segundo apellido</label>
+                    <input type="text" id="segundoApellidoProfesor" name="segundoApellidoProfesor" value="{{ profesor.getSegundoApellido() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="emailProfesor">Email</label>
+                    <input type="email" id="emailProfesor" name="emailProfesor" value="{{ profesor.getEmail() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="telefonoProfesor">Teléfono</label>
+                    <input type="tel" id="telefonoProfesor" name="telefonoProfesor" value="{{ profesor.getTelefono() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="passwordProfesor">Nueva contraseña (dejar vacío para no cambiarla)</label>
+                    <input type="password" id="passwordProfesor" name="passwordProfesor">
+                </div>
+                <button type="submit" class="btnSubmit">Guardar Cambios</button>
+            </form>
+        </div>
+    </main>
+</div>
+{% endblock %}

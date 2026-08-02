@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Editar informe - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_profesor.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Informe de práctica</h1>
+        </div>
+
+        <div class="formularioContainer" style="max-width:800px;">
+            {% if app.request.query.get('error') %}
+                {% set error = app.request.query.get('error') %}
+                <div class="errorAutenticacion">
+                    {% if error == 'foto' %}
+                        Error subiendo la foto, prueba de nuevo (solo .jpg o .jpeg).
+                    {% else %}
+                        Error editando el informe.
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            {% set alumno = practica.getAlumno() %}
+            <div style="background-color:#edf1f7; padding:20px; border-radius:5px; margin-bottom:30px;">
+                <h3 style="color:#162d50; margin-bottom:15px;">Información de la práctica</h3>
+                <p><strong>Fecha: </strong>{{ practica.getDia()|date('d-m-Y') }}</p>
+                <p><strong>Hora: </strong>{{ practica.getHora()|date('H:i') }}</p>
+                <p><strong>Alumno: </strong>{{ alumno.getNombre() }} {{ alumno.getPrimerApellido() }} {{ alumno.getSegundoApellido() }}</p>
+                <p><strong>Vehículo: </strong>{{ practica.getCoche() ? practica.getCoche().getMatricula() : '-' }}</p>
+            </div>
+
+            <form method="POST" action="{{ path('informe_editar') }}" enctype="multipart/form-data">
+                <input type="hidden" name="id_practica" value="{{ practica.getIdPractica() }}">
+
+                <div class="grupoForm">
+                    <label for="puntuacionInforme">Actualiza la puntuación de desempeño (0-10)</label>
+                    <input type="number" id="puntuacionInforme" name="puntuacionInforme" min="0" max="10" step="0.1" value="{{ informe.getValoracion() }}" required>
+                </div>
+
+                <div class="grupoForm">
+                    <label for="comentariosInforme">Actualiza los comentarios y observaciones</label>
+                    <textarea id="comentariosInforme" name="comentariosInforme" rows="10" required>{{ informe.getComentarios() }}</textarea>
+                </div>
+
+                <div class="grupoForm">
+                    <label for="fotoInforme">Actualiza la foto (.jpg o .jpeg)</label>
+                    <br>
+                    {% if informe.getFoto() is not empty %}
+                        <img src="/{{ informe.getFoto() }}" alt="Foto del informe" width="400" style="margin:10px 0; border-radius:8px;">
+                    {% else %}
+                        <span>Sin foto</span>
+                    {% endif %}
+                    <input type="file" id="fotoInforme" name="fotoInforme" accept=".jpg, .jpeg">
+                </div>
+
+                <div style="display:flex; gap:15px;">
+                    <button type="submit" class="btnSubmit">Guardar cambios</button>
+                    <a href="{{ path('practicas_pasadas') }}" class="btnEliminar">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+{% endblock %}

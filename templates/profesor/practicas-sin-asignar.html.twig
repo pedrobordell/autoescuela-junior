@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Prácticas sin asignar - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_profesor.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Prácticas sin asignar</h1>
+        </div>
+
+        <h2 style="color:#162d50; margin:30px 0 20px 0;">Listado de prácticas sin asignar</h2>
+        <div class="tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Alumno</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for practica in practicas %}
+                        {% set alumno = practica.getAlumno() %}
+                        <tr>
+                            <td>{{ alumno.getNombre() }} {{ alumno.getPrimerApellido() }} {{ alumno.getSegundoApellido() }}</td>
+                            <td>{{ practica.getDia()|date('d-m-Y') }}</td>
+                            <td>{{ practica.getHora()|date('H:i') }}</td>
+                            <td><a href="{{ path('asignar', {'id': practica.getIdPractica()}) }}" class="btnAccion" style="background-color:#162d50; color:white; text-decoration:none;">Adjudicarse</a></td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="4" style="text-align:center; color:#999;">No hay prácticas sin asignar.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+{% endblock %}

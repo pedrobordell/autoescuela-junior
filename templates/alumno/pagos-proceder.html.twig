@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Proceder al Pago - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_alumno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Proceder al Pago</h1>
+        </div>
+
+        <div class="carritoContainer" style="width: 60%;">
+            {% if app.request.query.get('error') %}
+                <div class="errorAutenticacion">
+                    {% if app.request.query.get('error') == 'saldo' %}
+                        No tienes saldo suficiente en la tarjeta.
+                    {% elseif app.request.query.get('error') == 'excepcion' %}
+                        Error procesando el pago.
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <h3>🛒 Resumen del pedido</h3>
+            {% for item in itemsCarrito %}
+                {% set bono = item.getBono() %}
+                <div class="carritoItem" style="gap:20px; margin-bottom:16px;">
+                    <div style="flex:1;">
+                        <h3>{{ bono.getNombre() }}</h3>
+                        <p>{{ bono.getNumPracticas() }} clases de 50 minutos</p>
+                    </div>
+                    <div class="carritoPrecio">
+                        <p>{{ bono.getPrecio() }} €</p>
+                    </div>
+                </div>
+            {% endfor %}
+
+            <div class="carritoTotal" style="display: flex; justify-content: flex-end; padding: 24px 0; font-weight: bold; color: #162d50;">
+                <h2>Total: {{ total }} €</h2>
+            </div>
+
+            <div class="seccionCard" style="margin-top:20px;">
+                <h3>💳 Método de pago</h3>
+                <form action="{{ path('alumno_pagar') }}" method="POST" style="margin-top:16px;">
+                    <div class="grupoForm">
+                        <label for="id_tarjeta">Selecciona una tarjeta</label>
+                        <select name="id_tarjeta" id="id_tarjeta" required>
+                            {% for tarjeta in tarjetas %}
+                                <option value="{{ tarjeta.getIdTarjeta() }}">
+                                    **** **** **** {{ tarjeta.getUltimosCuatro() }} — Saldo: {{ tarjeta.getSaldo() }} €
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btnPrimario" style="margin-top:16px;">Confirmar pago</button>
+                </form>
+            </div>
+
+            <a href="{{ path('alumno_carrito') }}" class="btnSecundario" style="margin-top:20px;">← Volver al carrito</a>
+        </div>
+    </main>
+</div>
+{% endblock %}

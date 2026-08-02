@@ -1,0 +1,66 @@
+
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
+
+###> symfony/asset-mapper ###
+/public/assets/
+/assets/vendor/
+###< symfony/asset-mapper ###
+
+###> credenciales y datos sensibles ###
+# Cualquier variante de .env con secretos reales. El .env versionado solo
+# contiene valores de desarrollo; las claves reales van siempre en .env.local.
+.env
+.env.local
+.env.*.local
+.env.prod
+.env.production
+/config/secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+###< credenciales y datos sensibles ###
+
+###> archivos subidos por los usuarios ###
+# Fotos de perfil de alumnos y fotos adjuntas a los informes de prácticas.
+# Son datos personales: no deben acabar en un repositorio público.
+# (public/img/ sí se versiona: son las fotos del catálogo de vehículos.)
+/public/files/*
+!/public/files/.gitkeep
+###< archivos subidos por los usuarios ###
+
+###> volcados de base de datos con datos reales ###
+# practica.sql sí se versiona a propósito (son datos de demo inventados).
+# Cualquier otro volcado se queda fuera.
+*.sql
+!practica.sql
+*.sql.gz
+*.dump
+###< volcados de base de datos con datos reales ###
+
+###> ficheros generados ###
+# Lo regenera Symfony; son 1600+ líneas de ruido en los diffs.
+/config/reference.php
+###< ficheros generados ###
+
+###> sistema operativo y editores ###
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~

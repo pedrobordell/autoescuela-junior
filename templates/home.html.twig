@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Autoescuela Junior - Tu carnet de conducir{% endblock %}
+
+{% block body %}
+    {{ include('partials/_header_publico.html.twig') }}
+
+    <section class="hero" style="background: #162d50; color: #fff; padding: 80px 0; text-align: center;">
+        <div class="contenedor">
+            <h1 style="font-size: 42px; margin-bottom: 20px;">Saca tu carnet con Autoescuela Junior</h1>
+            <p style="font-size: 20px; margin-bottom: 30px;">Profesores cualificados, vehículos modernos y horarios flexibles. Empieza hoy mismo.</p>
+            <a href="{{ path('registro_form') }}" class="btnHero btnHeroPrimario">Regístrate gratis</a>
+            <a href="{{ path('catalogo') }}" class="btnHero btnHeroSecundario" style="margin-left: 10px;">Ver vehículos</a>
+        </div>
+    </section>
+
+    <section class="servicios">
+        <div class="contenedor">
+            <h2 class="tituloSeccion">¿Por qué elegirnos?</h2>
+            <div class="serviciosGrid">
+                <div class="servicioCard">
+                    <div class="servicioIcono">👨‍🏫</div>
+                    <h3>Profesores expertos</h3>
+                    <p>Equipo de instructores cualificados con años de experiencia formando conductores seguros.</p>
+                </div>
+                <div class="servicioCard">
+                    <div class="servicioIcono">🚗</div>
+                    <h3>Flota moderna</h3>
+                    <p>Vehículos recientes y bien equipados para que practiques con la máxima seguridad.</p>
+                </div>
+                <div class="servicioCard">
+                    <div class="servicioIcono">📅</div>
+                    <h3>Horario flexible</h3>
+                    <p>Reserva tus clases prácticas cuando mejor te venga desde tu calendario semanal.</p>
+                </div>
+                <div class="servicioCard">
+                    <div class="servicioIcono">💳</div>
+                    <h3>Bonos con descuento</h3>
+                    <p>Ahorra comprando bonos de clases prácticas y gestiona tus pagos online.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{ include('partials/_footer_publico.html.twig') }}
+{% endblock %}

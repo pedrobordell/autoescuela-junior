@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catálogo de Vehículos - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_dueno.html.twig') }}
+
+    <section class="servicios">
+        <div class="contenedor">
+            <h2 class="tituloSeccion">Nuestros Vehículos</h2>
+
+            {% if app.request.query.get('error') %}
+                {% set error = app.request.query.get('error') %}
+                <div class="errorAutenticacion">
+                    {% if error == 'daralta' %}
+                        Error dando de alta al vehículo.
+                    {% elseif error == 'darbaja' %}
+                        Error dando de baja al vehículo.
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <div class="catalogoGrid">
+                {% for coche in coches %}
+                    <div class="cocheCard">
+                        <div class="cocheImagen">
+                            {% if coche.getFoto() is not empty %}
+                                <img src="{{ asset(coche.getFoto()) }}"
+                                     alt="{{ coche.getMarca() }} {{ coche.getModelo() }}"
+                                     style="width:100%;height:200px;object-fit:cover;">
+                            {% else %}
+                                🚗
+                            {% endif %}
+                        </div>
+                        <div class="cocheInfo">
+                            <h3>{{ coche.getMarca() }} {{ coche.getModelo() }}</h3>
+                            <ul class="cocheCaracteristicas">
+                                <li>Matrícula: {{ coche.getMatricula() }}</li>
+                                <li>Color: {{ coche.getColor() }}</li>
+                                {% if coche.isActivo() %}
+                                    <li style="color:green">Coche disponible</li>
+                                {% else %}
+                                    <li style="color:red">Coche no disponible</li>
+                                {% endif %}
+                            </ul>
+                            <a class="btnAccion btnVer" href="{{ path('coche_ficha', {'id': coche.getIdCoche()}) }}">Ver detalles</a>
+                            {% if coche.isActivo() %}
+                                <a class="btnAccion btnVer" style="background: linear-gradient(90deg, #633903 50%, #998260 100%);" href="{{ path('coche_darbaja', {'id': coche.getIdCoche()}) }}">Dar de Baja</a>
+                            {% else %}
+                                <a class="btnAccion btnVer" style="background: linear-gradient(90deg, #03631b 50%, #699960 100%);" href="{{ path('coche_daralta', {'id': coche.getIdCoche()}) }}">Dar de Alta</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% else %}
+                    <p>No hay vehículos registrados.</p>
+                {% endfor %}
+            </div>
+
+            <div style="margin-top: 40px; text-align: center;">
+                <a href="{{ path('coche_registrar_form') }}" class="btnSubmit" style="text-decoration: none;">Registrar un nuevo vehículo</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

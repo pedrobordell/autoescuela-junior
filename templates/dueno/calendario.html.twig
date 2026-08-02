@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Calendario Semanal - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_dueno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Calendario Semanal de Prácticas</h1>
+        </div>
+
+        <div class="calendario">
+            <h2 style="margin-bottom:20px">Calendario Semanal de Prácticas</h2>
+
+            <div class="calendarioHeader">
+                <a href="{{ path('dueno_calendario', {'navegacion': semanaNav - 1}) }}" class="btnSecundario" style="text-decoration:none;">← Anterior</a>
+                <h3>{{ tituloSemana }}</h3>
+                <a href="{{ path('dueno_calendario', {'navegacion': semanaNav + 1}) }}" class="btnSecundario" style="text-decoration:none;">Siguiente →</a>
+            </div>
+
+            <div class="calendarioGrid">
+                {% for index, dia in diasSemana %}
+                    <div class="{{ index == 6 ? 'festivoHeader' : 'diarioHeader' }}">
+                        {{ nombresDias[index] }} {{ dia|date('j') }}
+                    </div>
+                {% endfor %}
+
+                {% for index, dia in diasSemana %}
+                    {% set fechaStr = dia|date('Y-m-d') %}
+                    <div class="diaCalendario">
+                        <div class="diaNumero">{{ dia|date('j') }}</div>
+
+                        {% if practicasAgrupadas[fechaStr] is defined %}
+                            {% for practica in practicasAgrupadas[fechaStr] %}
+                                {% set profesor = practica.getProfesor() %}
+                                {% set alumno = practica.getAlumno() %}
+                                <a href="{{ path('dueno_practica_detalle', {'id': practica.getIdPractica()}) }}" class="enlaceCalendario">
+                                    <div class="eventoCalendario">
+                                        <strong>{{ practica.getHora()|date('H:i') }}</strong><br>
+                                        Profesor: {{ profesor ? profesor.getNombre() ~ ' ' ~ profesor.getPrimerApellido() : 'Sin asignar' }}<br>
+                                        Alumno: {{ alumno.getNombre() }} {{ alumno.getPrimerApellido() }}
+                                    </div>
+                                </a>
+                            {% endfor %}
+                        {% elseif index == 6 %}
+                            <p style="text-align: center; color: #999; margin-top: 20px;">Sin prácticas</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

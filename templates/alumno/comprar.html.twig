@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Comprar Clases - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_alumno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Comprar Clases Prácticas</h1>
+        </div>
+
+        {% if app.request.query.get('error') == 'comprar' %}
+            <div class="errorAutenticacion">Error comprando bonos.</div>
+        {% endif %}
+
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px;">
+            {% if bonosActivos is empty %}
+                <p style="grid-column: 1/-1;">No hay bonos disponibles en este momento.</p>
+            {% else %}
+                {% for bono in bonosActivos %}
+                    <div class="precioCard">
+                        <h3>{{ bono.getNombre() }}</h3>
+                        <div class="precio">{{ bono.getPrecio() }} €</div>
+                        <p>{{ bono.getDescripcion() }}</p>
+                        <ul class="caracteristicasLista">
+                            <li>{{ bono.getNumPracticas() }} clases de 50 minutos</li>
+                        </ul>
+                        <form action="{{ path('alumno_agregar') }}" method="POST">
+                            <input type="hidden" name="idBono" value="{{ bono.getIdBono() }}">
+                            <button type="submit" class="btnPrimario">Añadir al Carrito</button>
+                        </form>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </main>
+</div>
+{% endblock %}

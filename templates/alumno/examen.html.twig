@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Examen teórico - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_alumno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Examen teórico de prueba</h1>
+        </div>
+
+        <div class="formularioContainer" style="max-width:800px;">
+            <p style="margin-bottom:24px;">Responde a las {{ preguntas|length }} preguntas y pulsa "Corregir examen".</p>
+
+            <form method="POST" action="{{ path('examen_corregir') }}">
+                {% for pregunta in preguntas %}
+                    <div class="grupoForm" style="margin-bottom:28px; padding-bottom:16px; border-bottom:1px solid #e0e0e0;">
+                        <input type="hidden" name="preguntas[]" value="{{ pregunta.getIdPregunta() }}">
+                        <p style="font-weight:600; margin-bottom:12px;">{{ loop.index }}. {{ pregunta.getEnunciado() }}</p>
+
+                        <label style="display:block; margin:6px 0; cursor:pointer;">
+                            <input type="radio" name="respuesta[{{ pregunta.getIdPregunta() }}]" value="A" required> {{ pregunta.getOpcionA() }}
+                        </label>
+                        <label style="display:block; margin:6px 0; cursor:pointer;">
+                            <input type="radio" name="respuesta[{{ pregunta.getIdPregunta() }}]" value="B"> {{ pregunta.getOpcionB() }}
+                        </label>
+                        <label style="display:block; margin:6px 0; cursor:pointer;">
+                            <input type="radio" name="respuesta[{{ pregunta.getIdPregunta() }}]" value="C"> {{ pregunta.getOpcionC() }}
+                        </label>
+                        <label style="display:block; margin:6px 0; cursor:pointer;">
+                            <input type="radio" name="respuesta[{{ pregunta.getIdPregunta() }}]" value="D"> {{ pregunta.getOpcionD() }}
+                        </label>
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="btnSubmit">Corregir examen</button>
+            </form>
+        </div>
+    </main>
+</div>
+{% endblock %}

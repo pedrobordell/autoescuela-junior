@@ -1,0 +1,15 @@
+{% set ruta = app.request.attributes.get('_route') %}
+<aside class="sidebar">
+    <h2>Autoescuela Junior</h2>
+    <ul class="menuSidebar">
+        <li><a href="{{ path('alumno_dashboard') }}" class="{{ ruta == 'alumno_dashboard' ? 'activo' }}">Inicio</a></li>
+        <li><a href="{{ path('alumno_perfil') }}" class="{{ ruta == 'alumno_perfil' ? 'activo' }}">Mi Perfil</a></li>
+        <li><a href="{{ path('alumno_pagos') }}" class="{{ ruta == 'alumno_pagos' ? 'activo' }}">Métodos de Pago</a></li>
+        <li><a href="{{ path('alumno_comprar') }}" class="{{ ruta == 'alumno_comprar' ? 'activo' }}">Comprar Clases</a></li>
+        <li><a href="{{ path('alumno_carrito') }}" class="{{ ruta == 'alumno_carrito' ? 'activo' }}">Carrito</a></li>
+        <li><a href="{{ path('examen_realizar') }}" class="{{ ruta in ['examen_realizar', 'examen_corregir'] ? 'activo' }}">Examen teórico</a></li>
+        <li><a href="{{ path('examen_resultados') }}" class="{{ ruta == 'examen_resultados' ? 'activo' }}">Mis resultados</a></li>
+        <li><a href="{{ path('alumno_chat') }}" class="{{ ruta == 'alumno_chat' ? 'activo' }}">Chat</a></li>
+        <li><a href="{{ path('logout') }}" class="btnCerrarSesion">Cerrar Sesión</a></li>
+    </ul>
+</aside>

@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Registro - Autoescuela Junior{% endblock %}
+
+{% block body %}
+    {{ include('partials/_header_publico.html.twig') }}
+
+    <section class="servicios">
+        <div class="contenedor">
+            <div class="formularioContainer">
+                <h2>Registro de Alumno</h2>
+                {% if app.request.query.get('error') == 'true' %}
+                    <div class="errorAutenticacion">Error en el registro. Revisa los datos e inténtalo de nuevo.</div>
+                {% endif %}
+                <form id="formRegistro" name="formRegistro" method="POST" action="{{ path('register') }}">
+                    <div class="grupoForm">
+                        <label for="nombreRegistro">Nombre</label>
+                        <input type="text" id="nombreRegistro" name="nombreRegistro" placeholder="Juan">
+                    </div>
+                    <div class="grupoForm">
+                        <label for="primerApellidoRegistro">Primer apellido</label>
+                        <input type="text" id="primerApellidoRegistro" name="primerApellidoRegistro" placeholder="García">
+                    </div>
+                    <div class="grupoForm">
+                        <label for="segundoApellidoRegistro">Segundo apellido</label>
+                        <input type="text" id="segundoApellidoRegistro" name="segundoApellidoRegistro" placeholder="López">
+                    </div>
+                    <div class="grupoForm">
+                        <label for="emailRegistro">Email</label>
+                        <input type="email" id="emailRegistro" name="emailRegistro" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="grupoForm">
+                        <label for="telefonoRegistro">Teléfono</label>
+                        <input type="tel" id="telefonoRegistro" name="telefonoRegistro" placeholder="+34 612 345 678">
+                    </div>
+                    <div class="grupoForm">
+                        <label for="passwordRegistro">Contraseña</label>
+                        <input type="password" id="passwordRegistro" name="passwordRegistro" placeholder="********">
+                    </div>
+                    <div class="grupoForm">
+                        <label for="passwordConfirm">Confirmar Contraseña</label>
+                        <input type="password" id="passwordConfirm" name="passwordConfirm" placeholder="********">
+                    </div>
+                    <button type="submit" class="btnSubmit">Registrarse</button>
+                </form>
+                <div class="enlaceAlterno">
+                    <p>¿Ya tienes cuenta? <a href="{{ path('login_form') }}">Inicia sesión aquí</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{ include('partials/_footer_publico.html.twig') }}
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Uso de coches - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_dueno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Uso semanal de un coche</h1>
+        </div>
+
+        <form method="get" action="{{ path('dueno_informe_coche') }}" style="margin-bottom:20px;">
+            <label for="coche" style="font-weight:600; margin-right:8px;">Coche:</label>
+            <select name="coche" id="coche" onchange="this.form.submit()" style="padding:8px 12px; border:1px solid #ccc; border-radius:6px;">
+                <option value="">— Selecciona un coche —</option>
+                {% for c in coches %}
+                    <option value="{{ c.getIdCoche() }}" {{ coche and coche.getIdCoche() == c.getIdCoche() ? 'selected' }}>
+                        {{ c.getMarca() }} {{ c.getModelo() }} ({{ c.getMatricula() }}){{ c.isActivo() ? '' : ' — de baja' }}
+                    </option>
+                {% endfor %}
+            </select>
+        </form>
+
+        {% if coche %}
+            <div class="calendario">
+                <div class="calendarioHeader">
+                    <a href="{{ path('dueno_informe_coche', {'coche': coche.getIdCoche(), 'navegacion': semanaNav - 1}) }}" class="btnSecundario" style="text-decoration:none;">← Anterior</a>
+                    <h3>{{ tituloSemana }}</h3>
+                    <a href="{{ path('dueno_informe_coche', {'coche': coche.getIdCoche(), 'navegacion': semanaNav + 1}) }}" class="btnSecundario" style="text-decoration:none;">Siguiente →</a>
+                </div>
+
+                <div class="calendarioGrid">
+                    {% for index, dia in diasSemana %}
+                        <div class="{{ index == 6 ? 'festivoHeader' : 'diarioHeader' }}">
+                            {{ nombresDias[index] }} {{ dia|date('j') }}
+                        </div>
+                    {% endfor %}
+
+                    {% for index, dia in diasSemana %}
+                        {% set fechaStr = dia|date('Y-m-d') %}
+                        <div class="diaCalendario">
+                            <div class="diaNumero">{{ dia|date('j') }}</div>
+
+                            {% if practicasAgrupadas[fechaStr] is defined %}
+                                {% for practica in practicasAgrupadas[fechaStr] %}
+                                    {% set profesor = practica.getProfesor() %}
+                                    {% set alumno = practica.getAlumno() %}
+                                    <a href="{{ path('dueno_practica_detalle', {'id': practica.getIdPractica()}) }}" class="enlaceCalendario">
+                                        <div class="eventoCalendario">
+                                            <strong>{{ practica.getHora()|date('H:i') }}</strong><br>
+                                            Alumno: {{ alumno.getNombre() }} {{ alumno.getPrimerApellido() }}<br>
+                                            Profesor: {{ profesor ? profesor.getNombre() ~ ' ' ~ profesor.getPrimerApellido() : 'Sin asignar' }}
+                                        </div>
+                                    </a>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% else %}
+            <p style="color:#999; font-style:italic;">Selecciona un coche para ver su calendario semanal de uso.</p>
+        {% endif %}
+    </main>
+</div>
+{% endblock %}

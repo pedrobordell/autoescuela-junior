@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Prácticas pasadas - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_profesor.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Prácticas pasadas</h1>
+        </div>
+
+        <div class="tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Alumno</th>
+                        <th>Vehículo</th>
+                        <th>Informe</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for practica in practicas %}
+                        {% set alumno = practica.getAlumno() %}
+                        <tr>
+                            <td>{{ practica.getDia()|date('d-m-Y') }}</td>
+                            <td>{{ practica.getHora()|date('H:i') }}</td>
+                            <td>{{ alumno.getNombre() }} {{ alumno.getPrimerApellido() }}</td>
+                            <td>{{ practica.getCoche() ? practica.getCoche().getMatricula() : '-' }}</td>
+                            <td>
+                                {% if practica.getInforme() %}
+                                    <a href="{{ path('editar_informe', {'id': practica.getIdPractica()}) }}" class="btnEditarInforme">Editar</a>
+                                {% else %}
+                                    <a href="{{ path('crear_informe', {'id': practica.getIdPractica()}) }}" class="btnCrearInforme">Crear</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="5" style="text-align:center; color:#999;">No tienes prácticas pasadas.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+{% endblock %}

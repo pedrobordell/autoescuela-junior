@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Panel Administrador - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_dueno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Panel de Administración</h1>
+        </div>
+
+        <div class="serviciosGrid">
+            <div class="servicioCard">
+                <div class="servicioIcono">👨‍🏫</div>
+                <h2>Profesores</h2>
+                <p style="font-size: 32px; color: #162d50; font-weight: bold;">{{ numProfesores }}</p>
+                <a href="{{ path('dueno_profesores') }}" class="btnPrimario">Gestionar</a>
+            </div>
+
+            <div class="servicioCard">
+                <div class="servicioIcono">👨‍🎓</div>
+                <h2>Alumnos Registrados</h2>
+                <p style="font-size: 32px; color: #162d50; font-weight: bold;">{{ numAlumnos }}</p>
+            </div>
+
+            <div class="servicioCard">
+                <div class="servicioIcono">🚗</div>
+                <h2>Vehículos</h2>
+                <p style="font-size: 32px; color: #162d50; font-weight: bold;">{{ numCoches }}</p>
+            </div>
+
+            <div class="servicioCard">
+                <div class="servicioIcono">💰</div>
+                <h2>Ingresos del Mes</h2>
+                <p style="font-size: 32px; color: #162d50; font-weight: bold;">{{ ingresosMes }} €</p>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

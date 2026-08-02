@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mi Perfil - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_alumno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Editar Mi Perfil</h1>
+        </div>
+
+        <div class="formularioContainer" style="max-width: 700px;">
+            {% if app.request.query.get('error') == 'foto' %}
+                <div class="errorAutenticacion">Error subiendo la foto, prueba de nuevo.</div>
+            {% elseif app.request.query.get('error') == 'edit' %}
+                <div class="errorAutenticacion">Error editando el usuario.</div>
+            {% endif %}
+
+            <form method="post" action="{{ path('alumno_perfil_editar') }}" enctype="multipart/form-data">
+                {% if alumno.getFoto() %}
+                    <div class="grupoForm">
+                        <label>Foto actual</label><br>
+                        <img src="{{ asset(alumno.getFoto()) }}" alt="Foto" width="150">
+                    </div>
+                {% endif %}
+                <div class="grupoForm">
+                    <label for="nombrePerfil">Nombre</label>
+                    <input type="text" id="nombrePerfil" name="nombrePerfil" value="{{ alumno.getNombre() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="primerApellidoPerfil">Primer apellido</label>
+                    <input type="text" id="primerApellidoPerfil" name="primerApellidoPerfil" value="{{ alumno.getPrimerApellido() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="segundoApellidoPerfil">Segundo apellido</label>
+                    <input type="text" id="segundoApellidoPerfil" name="segundoApellidoPerfil" value="{{ alumno.getSegundoApellido() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="emailPerfil">Email</label>
+                    <input type="email" id="emailPerfil" name="emailPerfil" value="{{ alumno.getEmail() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="telefonoPerfil">Teléfono</label>
+                    <input type="tel" id="telefonoPerfil" name="telefonoPerfil" value="{{ alumno.getTelefono() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="direccionPerfil">Dirección</label>
+                    <input type="text" id="direccionPerfil" name="direccionPerfil" value="{{ alumno.getDireccion() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="foto">Cambiar foto (JPEG)</label>
+                    <input type="file" id="foto" name="foto" accept=".jpg,.jpeg">
+                </div>
+                <div class="grupoForm">
+                    <label for="passwordPerfil">Nueva contraseña (dejar vacío para no cambiarla)</label>
+                    <input type="password" id="passwordPerfil" name="passwordPerfil">
+                </div>
+                <button type="submit" class="btnSubmit">Guardar Cambios</button>
+            </form>
+        </div>
+    </main>
+</div>
+{% endblock %}

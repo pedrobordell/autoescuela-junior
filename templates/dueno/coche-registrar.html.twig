@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Registro de un nuevo Vehículo - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_dueno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="pageHeader">
+            <h1>Registrar Vehículo</h1>
+            <a href="{{ path('dueno_coches') }}" class="btnVolver">← Volver al catálogo</a>
+        </div>
+
+        <form action="{{ path('coche_registrar') }}" method="POST" enctype="multipart/form-data">
+            <div class="cocheDetalleLayout">
+                <div>
+                    <div class="cocheImagenWrapper">
+                        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:96px;">🚗</div>
+                    </div>
+
+                    <div class="fichaItem" style="margin-top: 16px;">
+                        <label for="foto" class="fichaItemLabel">Foto del vehículo</label>
+                        <input type="file" name="foto" id="foto" accept="image/*" style="margin-top: 6px;" required>
+                    </div>
+                </div>
+
+                <div class="cocheInfoPanel">
+
+                    <div class="cocheTitulo">
+                        <h2>Nuevo Vehículo</h2>
+                        <span>Introduce los datos del vehículo</span>
+                        {% if app.request.query.get('error') %}
+                            {% set error = app.request.query.get('error') %}
+                            <div class="errorAutenticacion">
+                                {% if error == 'foto' %}
+                                    Error subiendo la foto, prueba de nuevo.
+                                {% elseif error == 'add' %}
+                                    Error registrando el vehículo.
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="fichaGrid">
+                        <div class="fichaItem">
+                            <label for="marca" class="fichaItemLabel">Marca</label>
+                            <input type="text" id="marca" name="marca" class="fichaItemValor" required>
+                        </div>
+                        <div class="fichaItem">
+                            <label for="modelo" class="fichaItemLabel">Modelo</label>
+                            <input type="text" id="modelo" name="modelo" class="fichaItemValor" required>
+                        </div>
+                        <div class="fichaItem">
+                            <label for="matricula" class="fichaItemLabel">Matrícula</label>
+                            <input type="text" id="matricula" name="matricula" class="fichaItemValor" required>
+                        </div>
+                        <div class="fichaItem">
+                            <label for="color" class="fichaItemLabel">Color</label>
+                            <input type="text" id="color" name="color" class="fichaItemValor" required>
+                        </div>
+                    </div>
+
+                    <div class="botonesAccion">
+                        <button type="submit" class="btnSubmit">Registrar vehículo</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </main>
+</div>
+{% endblock %}

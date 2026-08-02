@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mi Panel - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_alumno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Hola, {{ alumno.getNombre() }} {{ alumno.getPrimerApellido() }}</h1>
+        </div>
+
+        <div class="calendario">
+            <h2 style="margin-bottom:20px">Mi Calendario Semanal de Prácticas</h2>
+
+            {% if app.request.query.get('error') %}
+                <div class="errorAutenticacion" style="margin-bottom:20px">
+                    {% if app.request.query.get('error') == 'noBonos' %}
+                        No te quedan prácticas en tus bonos. Compra un bono para poder reservar.
+                    {% elseif app.request.query.get('error') == 'pasada' %}
+                        No puedes editar una práctica que ya ha pasado.
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <p style="margin-bottom:16px;">Prácticas disponibles en tus bonos: <strong>{{ practicasRestantes }}</strong></p>
+
+            <div class="calendarioHeader">
+                <a href="{{ path('alumno_dashboard', {'navegacion': semanaNav - 1}) }}" class="btnSecundario" style="text-decoration:none;">← Anterior</a>
+                <h3>{{ tituloSemana }}</h3>
+                <a href="{{ path('alumno_dashboard', {'navegacion': semanaNav + 1}) }}" class="btnSecundario" style="text-decoration:none;">Siguiente →</a>
+            </div>
+
+            <div class="calendarioGrid">
+                {% for index, dia in diasSemana %}
+                    <div class="{{ index == 6 ? 'festivoHeader' : 'diarioHeader' }}">
+                        {{ nombresDias[index] }} {{ dia|date('j') }}
+                    </div>
+                {% endfor %}
+
+                {% for index, dia in diasSemana %}
+                    {% set fechaStr = dia|date('Y-m-d') %}
+                    <div class="diaCalendario">
+                        <div class="diaNumero">{{ dia|date('j') }}</div>
+
+                        {% if practicasAgrupadas[fechaStr] is defined %}
+                            {% for practica in practicasAgrupadas[fechaStr] %}
+                                {% set prof = practica.getProfesor() %}
+                                <div class="eventoCalendario">
+                                    <strong>{{ practica.getHora()|date('H:i') }}</strong><br>
+                                    Profesor: {{ prof ? prof.getNombre() ~ ' ' ~ prof.getPrimerApellido() : 'Sin asignar' }}<br>
+                                    {% if fechaStr < hoy %}
+                                        {% if practica.getInforme() %}
+                                            <a href="{{ path('alumno_ver_informe', {'id': practica.getIdPractica()}) }}" class="enlaceEvento">Ver informe</a>
+                                        {% else %}
+                                            <span style="color:#cbd5e1">Sin informe</span>
+                                        {% endif %}
+                                    {% else %}
+                                        <a href="{{ path('alumno_practica_editar', {'id': practica.getIdPractica()}) }}" class="enlaceEvento">Editar</a>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="calendarioAcciones" style="margin-top:20px">
+                <a href="{{ path('alumno_solicitar') }}" class="btnReservar">Solicitar nueva práctica</a>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

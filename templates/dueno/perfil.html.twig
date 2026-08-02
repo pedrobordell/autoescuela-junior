@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mi Perfil - Autoescuela Junior{% endblock %}
+
+{% block body %}
+<div class="dashboardContainer">
+    {{ include('partials/_sidebar_dueno.html.twig') }}
+
+    <main class="contenidoPrincipal">
+        <div class="headerDashboard">
+            <h1>Editar Mi Perfil</h1>
+        </div>
+
+        <div class="formularioContainer" style="max-width: 700px;">
+            {% if app.request.query.get('error') == 'edit' %}
+                <div class="errorAutenticacion">Error editando el perfil.</div>
+            {% endif %}
+
+            <form method="post" action="{{ path('dueno_perfil_editar') }}">
+                <div class="grupoForm">
+                    <label for="nombreDueno">Nombre</label>
+                    <input type="text" id="nombreDueno" name="nombreDueno" value="{{ dueno.getNombre() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="primerApellidoDueno">Primer apellido</label>
+                    <input type="text" id="primerApellidoDueno" name="primerApellidoDueno" value="{{ dueno.getPrimerApellido() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="segundoApellidoDueno">Segundo apellido</label>
+                    <input type="text" id="segundoApellidoDueno" name="segundoApellidoDueno" value="{{ dueno.getSegundoApellido() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="emailDueno">Email</label>
+                    <input type="email" id="emailDueno" name="emailDueno" value="{{ dueno.getEmail() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="telefonoDueno">Teléfono</label>
+                    <input type="tel" id="telefonoDueno" name="telefonoDueno" value="{{ dueno.getTelefono() }}">
+                </div>
+                <div class="grupoForm">
+                    <label for="passwordDueno">Nueva contraseña (dejar vacío para no cambiarla)</label>
+                    <input type="password" id="passwordDueno" name="passwordDueno">
+                </div>
+                <button type="submit" class="btnSubmit">Guardar Cambios</button>
+            </form>
+        </div>
+    </main>
+</div>
+{% endblock %}
